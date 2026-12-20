@@ -1,0 +1,905 @@
+
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOME INTIMATES — Sentí la diferencia | Lencería &amp; Atelier</title>
+  <meta name="description" content="DOME INTIMATES: lencería, pijamas y piezas de satén y encaje. Envíos discretos a todo el país. Sentí la diferencia.">
+  <meta name="theme-color" content="#07130f">
+  <meta property="og:type" content="website"><meta property="og:title" content="DOME INTIMATES — Sentí la diferencia"><meta property="og:description" content="Lencería, pijamas y piezas de satén y encaje con envíos discretos a todo el país.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="assets/js/lucide-dome.min.js"></script>
+
+
+  </head>
+<body class="bg-dome-darkest text-dome-cream font-sans antialiased selection:bg-dome-burgundy selection:text-dome-cream overflow-x-hidden">
+
+  <!-- 1. TOP ANNOUNCEMENT BAR WITH ROTATING PROMOS -->
+  <div class="bg-dome-darkest border-b border-white/10 text-[11px] sm:text-xs text-dome-ivory/95 py-2 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="hidden md:flex items-center gap-2 text-dome-ivory/70">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Drop #095 Activo</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="cyclePromo(-1)" class="p-0.5 hover:text-white opacity-70 hover:opacity-100" aria-label="Promo anterior">
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+        </button>
+        <p id="promoText" class="text-center tracking-wide font-medium">
+          10% OFF por inscripción al Club DOME
+        </p>
+        <button onclick="cyclePromo(1)" class="p-0.5 hover:text-white opacity-70 hover:opacity-100" aria-label="Siguiente promo">
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <div class="flex items-center gap-3.5">
+        <a href="#" aria-label="Instagram" class="text-dome-ivory/80 hover:text-white transition-colors"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="TikTok" class="text-dome-ivory/80 hover:text-white transition-colors"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i></a>
+        <a href="#" aria-label="Envíos" class="text-dome-ivory/80 hover:text-white transition-colors"><i data-lucide="truck" class="w-3.5 h-3.5"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HEADER -->
+  <header class="sticky top-0 z-40 bg-dome-darkest/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 pb-3">
+      <div class="flex items-center justify-between gap-4">
+        <!-- Search -->
+        <div class="flex-1 max-w-[240px] sm:max-w-[290px]">
+          <div class="relative flex items-center border-b border-dome-ivory/40 focus-within:border-dome-ivory pb-1 transition-colors">
+            <input id="searchInput" type="text" placeholder="Buscar en DOME..." class="w-full bg-transparent text-xs sm:text-sm text-dome-cream placeholder:text-dome-ivory/60 focus:outline-none pr-6" aria-label="Buscar productos" />
+            <i data-lucide="search" class="w-4 h-4 text-dome-ivory/80 absolute right-0 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Wordmark -->
+        <a href="#" onclick="resetFilters(event)" class="text-center shrink-0">
+          <span class="font-serif text-3xl sm:text-5xl tracking-[0.22em] text-dome-cream font-normal leading-none select-none">DOME</span>
+        </a>
+
+        <!-- Account, Wishlist, Cart -->
+        <div class="flex-1 max-w-[240px] sm:max-w-[290px] flex items-center justify-end gap-3 sm:gap-4">
+          <button onclick="openModal('accountModal')" class="text-dome-ivory/90 hover:text-white transition-colors p-1" aria-label="Mi cuenta">
+            <i data-lucide="user" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+          <button onclick="filterWishlist()" class="relative text-dome-ivory/90 hover:text-white transition-colors p-1" aria-label="Favoritos">
+            <i data-lucide="heart" class="w-5 h-5 stroke-[1.5]"></i>
+            <span id="wishlistCount" class="absolute -top-1 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-dome-burgundy text-[10px] font-bold flex items-center justify-center text-dome-cream">0</span>
+          </button>
+          <button onclick="toggleCartDrawer(true)" class="inline-flex items-center gap-2 text-xs sm:text-sm tracking-wider text-dome-cream hover:text-white transition-colors font-medium p-1">
+            <i data-lucide="shopping-bag" class="w-5 h-5 stroke-[1.5]"></i>
+            <span class="hidden sm:inline">CARRITO (<span id="cartCount">0</span>)</span>
+            <span class="sm:hidden">(<span id="cartCountMobile">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <nav class="mt-4 flex items-center justify-start lg:justify-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Categorías">
+        <button data-cat="todos" class="nav-pill active-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-dark border border-dome-ivory/25 text-dome-cream">Novedades</button>
+        <button data-cat="lenceria" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-dark/90 border border-dome-ivory/20 text-dome-ivory/90">Lencería</button>
+        <button data-cat="bodies" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-dark/90 border border-dome-ivory/20 text-dome-ivory/90">Corsets &amp; Bodies</button>
+        <button data-cat="pijamas" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-dark/90 border border-dome-ivory/20 text-dome-ivory/90">Pijamas &amp; Batas</button>
+        <button data-cat="swimwear" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-dark/90 border border-dome-ivory/20 text-dome-ivory/90">Swimwear</button>
+        <button data-cat="accesorios" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-dark/90 border border-dome-ivory/20 text-dome-ivory/90">Accesorios</button>
+        <button data-cat="moments" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-dark/90 border border-dome-ivory/20 text-dome-ivory/90">DOME Moments</button>
+        <button data-cat="afterdark" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-darkest border border-dome-ivory/35 text-dome-cream inline-flex items-center gap-1.5"><span>🔥</span> After Dark</button>
+        <button data-cat="sale" class="shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider bg-dome-burgundy hover:bg-dome-wine border border-dome-wine/60 text-dome-cream transition-colors">SALE</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION -->
+  <section class="relative hero-satin-bg overflow-hidden min-h-[430px] sm:min-h-[510px] flex items-center">
+    <div class="absolute inset-0 satin-drape-overlay pointer-events-none"></div>
+    <div class="absolute inset-0 lace-texture opacity-30 pointer-events-none"></div>
+
+    <div class="absolute right-0 top-0 bottom-0 w-full md:w-[58%] pointer-events-none overflow-hidden">
+      <img src="assets/hero-editorial.jpg" alt="Editorial DOME Intimates con telas satinadas en movimiento" class="hero-editorial-image absolute inset-0 w-full h-full object-cover object-[58%_center] opacity-75 md:opacity-90">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#07130f] via-[#07130f]/75 md:via-[#07130f]/35 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#07130f]/35 via-transparent to-[#07130f]/10"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 pb-20 pt-10">
+      <div class="max-w-xl text-center sm:text-left">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-dome-ivory/25 text-[10px] tracking-[0.25em] uppercase text-dome-ivory mb-4">
+          Edición Limitada · Drop #095
+        </span>
+        <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl tracking-[0.14em] text-dome-cream font-normal leading-none uppercase">
+          Sentí la diferencia
+        </h1>
+        <p class="mt-4 text-xs sm:text-sm tracking-[0.22em] text-dome-ivory/85 uppercase font-light">
+          Seda satinada, encaje francés y siluetas de autor
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+          <a href="#catalogo" class="inline-flex items-center gap-3 px-7 py-3 rounded-sm border border-dome-ivory/80 text-xs sm:text-sm tracking-[0.18em] text-dome-cream hover:bg-dome-cream hover:text-dome-darkest transition-all duration-300 uppercase">
+            Descubrir Colección <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <button onclick="filterByCategory('afterdark', true)" class="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-dome-burgundy/85 hover:bg-dome-burgundy border border-dome-wine/60 text-xs sm:text-sm tracking-[0.14em] text-dome-cream transition-colors uppercase">
+            After Dark
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 6 OVERLAPPING CATEGORY CARDS -->
+  <section class="relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 -mt-14 sm:-mt-16 pb-10">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+      <button onclick="filterByCategory('lenceria', true)" class="group relative h-36 sm:h-40 rounded-xl overflow-hidden border border-dome-ivory/25 text-left p-4 flex flex-col justify-end transition-transform duration-300 hover:-translate-y-1 shadow-xl bg-gradient-to-br from-[#231914] via-[#12241e] to-[#07130f]">
+        <img src="assets/product-01.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute inset-0 lace-texture opacity-40"></div>
+        <div class="relative z-10">
+          <h3 class="text-sm sm:text-base font-medium text-dome-cream">Lencería</h3>
+          <p class="text-[11px] text-dome-ivory/80 mt-0.5 inline-flex items-center gap-1">Ver colección <i data-lucide="arrow-right" class="w-3 h-3"></i></p>
+        </div>
+      </button>
+      <button onclick="filterByCategory('pijamas', true)" class="group relative h-36 sm:h-40 rounded-xl overflow-hidden border border-dome-ivory/25 text-left p-4 flex flex-col justify-end transition-transform duration-300 hover:-translate-y-1 shadow-xl bg-gradient-to-br from-[#183b32] via-[#0e241d] to-[#07130f]">
+        <img src="assets/product-11.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="relative z-10">
+          <h3 class="text-sm sm:text-base font-medium text-dome-cream">Pijamas &amp; Batas</h3>
+          <p class="text-[11px] text-dome-ivory/80 mt-0.5 inline-flex items-center gap-1">Ver colección <i data-lucide="arrow-right" class="w-3 h-3"></i></p>
+        </div>
+      </button>
+      <button onclick="filterByCategory('afterdark', true)" class="group relative h-36 sm:h-40 rounded-xl overflow-hidden border border-dome-ivory/25 text-left p-4 flex flex-col justify-end transition-transform duration-300 hover:-translate-y-1 shadow-xl bg-gradient-to-br from-[#5d1424] via-[#340914] to-[#0b0608]">
+        <img src="assets/product-07.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute inset-0 lace-texture opacity-30"></div>
+        <div class="relative z-10">
+          <h3 class="text-sm sm:text-base font-medium text-dome-cream leading-tight">DOME<br>After Dark 🔥</h3>
+          <p class="text-[11px] text-dome-ivory/80 mt-0.5 inline-flex items-center gap-1">Ver colección <i data-lucide="arrow-right" class="w-3 h-3"></i></p>
+        </div>
+      </button>
+      <button onclick="filterByCategory('accesorios', true)" class="group relative h-36 sm:h-40 rounded-xl overflow-hidden border border-dome-ivory/25 text-left p-4 flex flex-col justify-end transition-transform duration-300 hover:-translate-y-1 shadow-xl bg-gradient-to-br from-[#473f38] via-[#26211d] to-[#0e0c0a]">
+        <img src="assets/product-15.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="relative z-10">
+          <h3 class="text-sm sm:text-base font-medium text-dome-cream">Accesorios</h3>
+          <p class="text-[11px] text-dome-ivory/80 mt-0.5 inline-flex items-center gap-1">Ver colección <i data-lucide="arrow-right" class="w-3 h-3"></i></p>
+        </div>
+      </button>
+      <button onclick="filterByCategory('moments', true)" class="group relative h-36 sm:h-40 rounded-xl overflow-hidden border border-dome-ivory/25 text-left p-4 flex flex-col justify-end transition-transform duration-300 hover:-translate-y-1 shadow-xl bg-gradient-to-br from-[#3c2d23] via-[#12241e] to-[#07130f]">
+        <img src="assets/product-14.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="relative z-10">
+          <h3 class="text-sm sm:text-base font-medium text-dome-cream">DOME Moments</h3>
+          <p class="text-[11px] text-dome-ivory/80 mt-0.5 inline-flex items-center gap-1">Ver colección <i data-lucide="arrow-right" class="w-3 h-3"></i></p>
+        </div>
+      </button>
+      <button onclick="filterByCategory('sale', true)" class="group relative h-36 sm:h-40 rounded-xl overflow-hidden border border-dome-wine/60 text-left p-4 flex flex-col justify-end transition-transform duration-300 hover:-translate-y-1 shadow-xl bg-gradient-to-br from-[#722c40] via-[#5d1424] to-[#26060e]">
+        <img src="assets/product-03.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="relative z-10">
+          <h3 class="text-sm sm:text-base font-semibold tracking-wider text-dome-cream">SALE</h3>
+          <p class="text-[11px] text-dome-ivory/90 mt-0.5 inline-flex items-center gap-1">Ver ofertas <i data-lucide="arrow-right" class="w-3 h-3"></i></p>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- 5. FILTERABLE 16-PRODUCT CATALOG -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Sentí la diferencia</span><span>Seda satinada</span><span>Encaje francés</span><span>Envíos discretos</span><span>Packaging de lujo</span><span>Siluetas de autor</span><span>Sentí la diferencia</span><span>Seda satinada</span><span>Encaje francés</span><span>Envíos discretos</span><span>Packaging de lujo</span><span>Siluetas de autor</span></div></div>
+
+  <section id="catalogo" class="bg-dome-ivory text-dome-darkest py-12 sm:py-16 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex items-center justify-center gap-4 sm:gap-6 mb-6">
+        <div class="h-px w-14 sm:w-28 bg-dome-darkest/25"></div>
+        <h2 id="sectionTitle" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] uppercase text-dome-darkest font-medium text-center">NOVEDADES</h2>
+        <div class="h-px w-14 sm:w-28 bg-dome-darkest/25"></div>
+      </div>
+
+      <!-- Toolbar: Tabs + Sort + Count -->
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 pb-4 border-b border-dome-darkest/15">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="filterByCategory('todos')" class="cat-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-dome-dark text-dome-cream shrink-0" data-tab="todos">Todos (16)</button>
+          <button onclick="filterByCategory('lenceria')" class="cat-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/70 text-dome-darkest hover:bg-white shrink-0" data-tab="lenceria">Lencería</button>
+          <button onclick="filterByCategory('bodies')" class="cat-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/70 text-dome-darkest hover:bg-white shrink-0" data-tab="bodies">Corsets &amp; Bodies</button>
+          <button onclick="filterByCategory('pijamas')" class="cat-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/70 text-dome-darkest hover:bg-white shrink-0" data-tab="pijamas">Pijamas &amp; Batas</button>
+          <button onclick="filterByCategory('swimwear')" class="cat-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/70 text-dome-darkest hover:bg-white shrink-0" data-tab="swimwear">Swimwear</button>
+          <button onclick="filterByCategory('accesorios')" class="cat-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/70 text-dome-darkest hover:bg-white shrink-0" data-tab="accesorios">Accesorios</button>
+        </div>
+        <div class="flex items-center justify-between md:justify-end gap-3 text-xs">
+          <span id="catalogCount" class="text-dome-darkest/65">Mostrando 16 prendas</span>
+          <select id="sortSelect" onchange="renderProducts()" class="bg-white border border-dome-darkest/20 rounded-full px-3.5 py-1.5 text-dome-darkest focus:outline-none">
+            <option value="featured">Destacados</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+
+      <div id="emptyState" class="hidden text-center py-16">
+        <p class="font-serif text-2xl text-dome-darkest/80">No se encontraron prendas con ese criterio.</p>
+        <button onclick="resetFilters(event)" class="mt-4 px-6 py-2 rounded-full bg-dome-dark text-dome-cream text-xs tracking-wider uppercase">Ver todos los productos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. EDITORIAL SPLIT BANNER -->
+  <section class="grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-9 relative editorial-burgundy-bg overflow-hidden min-h-[280px] sm:min-h-[340px] flex items-center px-6 sm:px-12 lg:px-16 py-12">
+      <div class="absolute inset-0 lace-texture opacity-40 pointer-events-none"></div>
+      <div class="relative z-10 max-w-xl">
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-[0.06em] uppercase text-dome-cream leading-[1.08] font-normal">
+          El placer<br>en cada detalle
+        </h2>
+        <div class="mt-7">
+          <a href="#catalogo" class="inline-flex items-center gap-3 px-6 py-2.5 rounded-sm border border-dome-ivory/75 text-xs tracking-[0.18em] uppercase text-dome-cream hover:bg-dome-cream hover:text-dome-burgundy transition-all duration-300">
+            Descubrir más <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-3 bg-dome-darkest border-t lg:border-t-0 lg:border-l border-white/15 px-8 py-10 flex flex-col justify-center gap-7">
+      <div class="flex items-center gap-4 text-dome-cream">
+        <div class="w-10 h-10 rounded-full border border-dome-ivory/20 flex items-center justify-center shrink-0"><i data-lucide="gift" class="w-5 h-5 stroke-[1.5]"></i></div>
+        <span class="text-sm tracking-wide font-light">Envoltorio<br>para regalo</span>
+      </div>
+      <div class="flex items-center gap-4 text-dome-cream">
+        <div class="w-10 h-10 rounded-full border border-dome-ivory/20 flex items-center justify-center shrink-0"><i data-lucide="lock" class="w-5 h-5 stroke-[1.5]"></i></div>
+        <span class="text-sm tracking-wide font-light">Compra segura</span>
+      </div>
+      <div class="flex items-center gap-4 text-dome-cream">
+        <div class="w-10 h-10 rounded-full border border-dome-ivory/20 flex items-center justify-center shrink-0"><i data-lucide="truck" class="w-5 h-5 stroke-[1.5]"></i></div>
+        <span class="text-sm tracking-wide font-light">Envíos 1 a 3 días</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. AFTER DARK SHOWCASE + 4-COLUMN LOOKBOOK -->
+  <section class="bg-dome-dark text-dome-cream py-14 px-4 sm:px-6 lg:px-10 border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto space-y-12">
+      <div class="rounded-2xl editorial-burgundy-bg border border-dome-wine/50 p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <span class="text-[10px] tracking-[0.28em] uppercase text-dome-ivory/80">Cápsula Nocturna</span>
+          <h3 class="font-serif text-3xl sm:text-5xl mt-1">DOME After Dark &amp; Edición Atelier</h3>
+          <p class="text-sm text-dome-ivory/80 mt-2">Arneses, transparencias de tul y satén borgoña diseñados para noches memorables.</p>
+        </div>
+        <button onclick="filterByCategory('afterdark', true)" class="px-6 py-3 rounded-full bg-dome-cream text-dome-darkest text-xs font-semibold tracking-[0.18em] uppercase hover:bg-dome-ivory transition-colors shrink-0">
+          Explorar After Dark
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button onclick="filterByCategory('lenceria', true)" class="isolate group relative h-64 rounded-xl overflow-hidden border border-white/15 text-left p-5 flex flex-col justify-end bg-gradient-to-t from-black/85 via-[#183b32]/60 to-[#12241e]">
+          <img src="assets/product-02.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+          <span class="text-[10px] tracking-[0.22em] uppercase text-dome-ivory/70">Lookbook 01</span>
+          <h4 class="font-serif text-2xl mt-1">Conjuntos</h4>
+          <span class="text-xs text-dome-ivory/85 mt-1 inline-flex items-center gap-1">Ver piezas <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </button>
+        <button onclick="filterByCategory('bodies', true)" class="isolate group relative h-64 rounded-xl overflow-hidden border border-white/15 text-left p-5 flex flex-col justify-end bg-gradient-to-t from-black/85 via-[#5d1424]/60 to-[#2b0710]">
+          <img src="assets/product-08.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+          <span class="text-[10px] tracking-[0.22em] uppercase text-dome-ivory/70">Lookbook 02</span>
+          <h4 class="font-serif text-2xl mt-1">Corsets &amp; Bodies</h4>
+          <span class="text-xs text-dome-ivory/85 mt-1 inline-flex items-center gap-1">Ver piezas <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </button>
+        <button onclick="filterByCategory('pijamas', true)" class="isolate group relative h-64 rounded-xl overflow-hidden border border-white/15 text-left p-5 flex flex-col justify-end bg-gradient-to-t from-black/85 via-[#12241e]/65 to-[#07130f]">
+          <img src="assets/product-12.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+          <span class="text-[10px] tracking-[0.22em] uppercase text-dome-ivory/70">Lookbook 03</span>
+          <h4 class="font-serif text-2xl mt-1">Pijamas &amp; Batas</h4>
+          <span class="text-xs text-dome-ivory/85 mt-1 inline-flex items-center gap-1">Ver piezas <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </button>
+        <button onclick="filterByCategory('accesorios', true)" class="isolate group relative h-64 rounded-xl overflow-hidden border border-white/15 text-left p-5 flex flex-col justify-end bg-gradient-to-t from-black/85 via-[#722c40]/55 to-[#231914]">
+          <img src="assets/product-16.jpg" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+          <span class="text-[10px] tracking-[0.22em] uppercase text-dome-ivory/70">Lookbook 04</span>
+          <h4 class="font-serif text-2xl mt-1">Accesorios</h4>
+          <span class="text-xs text-dome-ivory/85 mt-1 inline-flex items-center gap-1">Ver piezas <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOME MOMENTS: galería editorial -->
+  <section id="moments" class="bg-dome-darkest text-dome-cream py-14 sm:py-20 px-4 sm:px-6 lg:px-10 border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-[10px] tracking-[0.3em] uppercase text-dome-ivory/60">Campaña</p>
+        <h2 class="font-serif text-3xl sm:text-5xl mt-1">DOME Moments</h2>
+        <p class="text-sm text-dome-ivory/70 mt-2">Satén, encaje y luz cálida: momentos para vos.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] gap-3 sm:gap-4">
+        <figure class="group relative overflow-hidden rounded-xl border border-white/10 col-span-2 row-span-2"><img src="assets/moments-silk.jpg" alt="Satén champagne en movimiento, campaña DOME INTIMATES" loading="lazy" class="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"></figure>
+        <figure class="group relative overflow-hidden rounded-xl border border-white/10 row-span-2"><img src="assets/moments-lace.jpg" alt="Body de encaje negro, detalle de la campaña DOME INTIMATES" loading="lazy" class="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"></figure>
+        <figure class="group relative overflow-hidden rounded-xl border border-white/10 "><img src="assets/product-16.jpg" alt="Caja de regalo borgoña con moño de satén, DOME Moments" loading="lazy" class="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"></figure>
+        <figure class="group relative overflow-hidden rounded-xl border border-white/10 "><img src="assets/product-14.jpg" alt="Bata de satén borgoña con cinturón, DOME INTIMATES" loading="lazy" class="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"></figure>
+        <figure class="group relative overflow-hidden rounded-xl border border-white/10 col-span-2"><img src="assets/moments-portrait.jpg" alt="Retrato editorial de la campaña DOME INTIMATES" loading="lazy" class="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"></figure>
+        <figure class="group relative overflow-hidden rounded-xl border border-white/10 "><img src="assets/product-04.jpg" alt="Conjunto triángulo de algodón color ivory sobre fondo verde" loading="lazy" class="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"></figure>
+        <figure class="group relative overflow-hidden rounded-xl border border-white/10 "><img src="assets/product-10.jpg" alt="Bikini de encaje color vino con lazos" loading="lazy" class="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATELIER EDITORIAL GALLERY -->
+  <section class="bg-[#091712] py-14 sm:py-20 px-4 sm:px-6 lg:px-10 border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="text-center mb-8 sm:mb-10">
+        <p class="text-[10px] tracking-[0.3em] uppercase text-dome-ivory/60">Detalles que enamoran</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-dome-cream mt-2">Dentro del Atelier</h2>
+        <p class="text-xs sm:text-sm text-dome-ivory/65 mt-2">Texturas, terminaciones y pequeños gestos hechos con dedicación.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <figure class="group overflow-hidden rounded-xl border border-white/10"><img src="assets/atelier-01.jpg" alt="Detalle de encaje bordó" loading="lazy" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"></figure>
+        <figure class="group overflow-hidden rounded-xl border border-white/10"><img src="assets/atelier-02.jpg" alt="Texturas y telas del atelier" loading="lazy" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"></figure>
+        <figure class="group overflow-hidden rounded-xl border border-white/10"><img src="assets/atelier-03.jpg" alt="Lazo de satén borgoña" loading="lazy" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"></figure>
+        <figure class="group overflow-hidden rounded-xl border border-white/10"><img src="assets/atelier-04.jpg" alt="Costura artesanal" loading="lazy" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"></figure>
+        <figure class="group overflow-hidden rounded-xl border border-white/10"><img src="assets/atelier-05.jpg" alt="Detalle de lencería de encaje" loading="lazy" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"></figure>
+        <figure class="group overflow-hidden rounded-xl border border-white/10"><img src="assets/atelier-06.jpg" alt="Packaging con cinta de satén" loading="lazy" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER & FOOTER -->
+  <footer class="bg-dome-darkest border-t border-white/10 text-dome-ivory/80 pt-14 pb-8 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-[1440px] mx-auto space-y-10">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-10 border-b border-white/10">
+        <div>
+          <h3 class="font-serif text-3xl text-dome-cream">Club Privado DOME</h3>
+          <p class="text-xs text-dome-ivory/70 mt-1">Acceso anticipado a drops, preventas y beneficios exclusivos.</p>
+        </div>
+        <form onsubmit="subscribeNewsletter(event)" class="flex w-full lg:w-auto gap-2">
+          <input id="newsletterEmail" type="email" required placeholder="Tu correo electrónico" class="flex-1 lg:w-72 px-4 py-2.5 rounded-full bg-dome-dark border border-white/20 text-xs text-dome-cream placeholder:text-dome-ivory/50 focus:outline-none focus:border-dome-ivory" />
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-dome-cream text-dome-darkest text-xs font-semibold tracking-wider uppercase hover:bg-dome-ivory transition-colors">Unirme</button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
+        <div>
+          <p class="font-serif text-2xl tracking-[0.2em] text-dome-cream mb-3">DOME</p>
+          <p class="text-dome-ivory/65 leading-relaxed">Atelier de lencería, sedas y piezas nocturnas. Envíos discretos a CABA, GBA y todo el país. Inscribite al Club DOME y recibí 10% OFF.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold uppercase tracking-wider text-dome-cream mb-3">Medios de pago</h4>
+          <div class="space-y-2">
+            <span class="inline-flex px-3 py-2 rounded bg-white/10 text-dome-cream font-medium">Transferencia bancaria</span>
+            <p class="text-dome-ivory/65"><span data-bank-slot></span></p>
+            <p class="text-dome-ivory/55">Único medio de pago disponible. El descuento del 10% es exclusivo para personas inscriptas al Club DOME.</p>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-semibold uppercase tracking-wider text-dome-cream mb-3">Cambios, Retiros &amp; Legales</h4>
+          <button onclick="openModal('policyModal')" class="underline hover:text-white">Política de Cambios &amp; Retiros</button>
+          <p class="mt-2 text-dome-ivory/60">Defensa de las y los Consumidores · Ley 24.240 · Botón de arrepentimiento disponible.</p>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 text-center text-[11px] text-dome-ivory/50">
+        © 2026 DOME INTIMATES Argentina. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER CART DRAWER -->
+  <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-dome-cream text-dome-darkest z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+    <div class="px-6 py-5 bg-dome-darkest text-dome-cream flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl tracking-[0.14em] uppercase">Tu Carrito</h3>
+        <p id="freeShippingBar" class="text-[11px] text-dome-ivory/75">Envío gratis desde $200.000</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 hover:bg-white/10 rounded-full" aria-label="Cerrar carrito"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 bg-dome-ivory border-t border-dome-darkest/15 space-y-3 text-xs">
+      <!-- CP Shipping Calculator -->
+      <div class="flex gap-2">
+        <input id="cpInput" type="text" placeholder="Código Postal (ej. 1424)" class="flex-1 px-3 py-2 rounded-lg bg-white border border-dome-darkest/20 focus:outline-none" />
+        <button onclick="calcShipping()" class="px-3.5 py-2 rounded-lg bg-dome-dark text-dome-cream font-medium">Calcular</button>
+      </div>
+      <p id="shippingResult" class="text-[11px] text-dome-emerald font-medium"></p>
+
+      <div class="pt-2 border-t border-dome-darkest/10 space-y-2">
+        <div class="flex gap-2">
+          <input id="couponInput" type="text" placeholder="Código de cupón" class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-white border border-dome-darkest/20 uppercase" />
+          <button onclick="applyCoupon()" class="px-3 py-2 rounded-lg bg-dome-dark text-dome-cream font-medium">Aplicar</button>
+        </div>
+        <p id="couponMessage" class="text-[11px] text-dome-emerald"></p>
+        <div class="flex justify-between"><span>Subtotal</span><span id="cartSubtotal" class="font-semibold">$ 0</span></div>
+        <div class="flex justify-between text-dome-emerald font-medium"><span>Descuento Club DOME</span><span id="cartTransferDiscount">- $ 0</span></div>
+        <div class="flex justify-between text-sm font-bold pt-1"><span>Total de productos</span><span id="cartTotalTransfer">$ 0</span></div>
+        <p class="text-[10px] text-dome-darkest/55">No hay descuento por transferencia. Único medio de pago: transferencia bancaria.</p>
+      </div>
+      </div>
+
+      <button onclick="confirmCheckout()" class="w-full py-3.5 rounded-full bg-dome-dark hover:bg-dome-emerald text-dome-cream font-semibold tracking-[0.18em] uppercase transition-colors">
+        Finalizar Compra
+      </button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-dome-cream text-dome-darkest rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 relative shadow-2xl">
+      <button onclick="closeModal('checkoutModal')" class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <p class="text-[10px] tracking-[0.25em] uppercase text-dome-emerald font-semibold">DOME · Checkout</p>
+      <h3 class="font-serif text-3xl sm:text-4xl mt-1 mb-2">Datos de entrega</h3>
+      <p class="text-xs text-dome-darkest/65 mb-5">Completá tus datos para generar el número de pedido y enviarlo por WhatsApp.</p>
+      <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input name="name" required placeholder="Nombre y apellido *" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+          <input name="phone" required type="tel" placeholder="Teléfono / WhatsApp *" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+          <input name="email" required type="email" placeholder="Email *" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+          <input name="dni" placeholder="DNI (opcional)" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+          <input name="street" required placeholder="Calle y número *" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm sm:col-span-2">
+          <input name="floor" placeholder="Piso / depto (opcional)" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+          <input name="postal" required oninput="refreshCheckoutTotal()" placeholder="Código postal *" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+          <input name="city" required placeholder="Localidad / Ciudad *" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+          <input name="province" required placeholder="Provincia *" class="w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+        </div>
+        <label class="block text-xs font-semibold">Método de envío
+          <select name="shipping" id="checkoutShipping" onchange="refreshCheckoutTotal()" class="mt-1 w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm">
+            <option value="correo">Correo Argentino · a domicilio</option><option value="moto">Moto CABA · sujeto a cobertura</option><option value="retiro">Retiro coordinado · sin cargo</option>
+          </select>
+        </label>
+        <label class="block text-xs font-semibold">Indicaciones para la entrega (opcional)
+          <textarea name="notes" rows="2" placeholder="Entre calles, horario preferido u otra indicación" class="mt-1 w-full px-4 py-3 rounded-xl bg-white border border-dome-darkest/20 text-sm"></textarea>
+        </label>
+        <div class="rounded-xl bg-white border border-dome-darkest/10 p-4 space-y-2 text-xs">
+          <div class="flex justify-between"><span>Productos</span><strong id="checkoutSubtotal">$ 0</strong></div>
+          <div class="flex justify-between"><span>Descuento Club DOME</span><strong id="checkoutDiscount">- $ 0</strong></div>
+          <div class="flex justify-between"><span>Envío</span><strong id="checkoutShippingCost">$ 0</strong></div>
+          <div class="flex justify-between border-t pt-2 text-base"><strong>Total a transferir</strong><strong id="checkoutTotal">$ 0</strong></div>
+        </div>
+        <div class="rounded-xl bg-dome-darkest text-dome-cream p-4 text-xs space-y-1">
+          <p class="font-semibold tracking-wider uppercase">Único medio de pago: transferencia bancaria</p>
+          <p><span data-bank-slot></span></p>
+          <p class="text-dome-ivory/65">El pedido queda pendiente hasta que DOME verifique el comprobante. El pago no se confirma automáticamente.</p>
+        </div>
+        <button type="submit" class="w-full py-4 rounded-full bg-dome-dark hover:bg-dome-emerald text-dome-cream font-semibold tracking-[0.14em] uppercase">Generar pedido y enviar por WhatsApp</button>
+      </form>
+      <div id="orderConfirmation" class="hidden mt-5 rounded-xl border border-dome-emerald/30 bg-white p-4 text-sm">
+        <p class="font-semibold text-dome-emerald">Pedido generado</p><p id="generatedOrderNumber" class="font-serif text-2xl my-1"></p>
+        <p class="text-xs text-dome-darkest/70">Tu pedido queda pendiente de validación del pago. Enviá el comprobante por WhatsApp para que podamos verificarlo.</p>
+        <a id="whatsappOrderLink" href="#" target="_blank" rel="noopener" class="inline-flex mt-3 px-5 py-3 rounded-full bg-dome-emerald text-white text-xs font-semibold">Enviar pedido / comprobante por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickViewModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-dome-cream text-dome-darkest rounded-2xl max-w-xl w-full p-6 relative shadow-2xl">
+      <button onclick="closeModal('quickViewModal')" class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT MODAL -->
+  <div id="accountModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-dome-cream text-dome-darkest rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+      <button onclick="closeModal('accountModal')" class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="font-serif text-3xl mb-1">Mi Cuenta DOME</h3>
+      <p class="text-xs text-dome-darkest/65 mb-5">Ingresá para ver tus drops reservados y favoritos.</p>
+      <form onsubmit="event.preventDefault(); closeModal('accountModal'); showToast('Sesión iniciada en DOME Privé');" class="space-y-3">
+        <input type="email" required placeholder="Email" class="w-full px-4 py-2.5 rounded-xl bg-white border border-dome-darkest/20 text-sm" />
+        <input type="password" required placeholder="Contraseña" class="w-full px-4 py-2.5 rounded-xl bg-white border border-dome-darkest/20 text-sm" />
+        <button class="w-full py-3 rounded-full bg-dome-dark text-dome-cream text-xs font-semibold tracking-wider uppercase">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- POLICY MODAL -->
+  <div id="policyModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-dome-cream text-dome-darkest rounded-2xl max-w-lg w-full p-6 relative shadow-2xl text-xs space-y-3">
+      <button onclick="closeModal('policyModal')" class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="font-serif text-2xl">Política de Cambios &amp; Retiros</h3>
+      <p>Los cambios se realizan dentro de los 30 días corridos desde la recepción, con etiqueta original y sin uso. Por higiene, las piezas inferiores admiten cambio únicamente si conservan su protector intacto.</p>
+      <p>Retiros sin cargo en showroom CABA (previa coordinación) y envíos por Correo Argentino o Moto CABA.</p>
+    </div>
+  </div>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookieBanner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-40 bg-dome-darkest text-dome-cream border border-dome-ivory/20 rounded-xl p-4 shadow-2xl text-xs">
+    <p class="text-dome-ivory/85 leading-relaxed">Usamos cookies esenciales para mejorar tu experiencia de compra en DOME.</p>
+    <div class="mt-3 flex justify-end gap-2">
+      <button onclick="acceptCookies()" class="px-4 py-1.5 rounded-full bg-dome-cream text-dome-darkest font-semibold">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-dome-darkest text-dome-cream border border-dome-ivory/25 px-5 py-3 rounded-full text-xs tracking-wide shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3"></div>
+
+  <script src="config.js"></script>
+  <script>
+    // 16 Products Catalog
+    const products = [
+      { id: 1, name: 'Conjunto Encaje Aurora', price: 62000, oldPrice: null, badge: 'NUEVO', discount: null, stock: 'En stock', category: ['lenceria', 'moments'], colors: [{ name: 'Esmeralda', hex: '#183b32' }, { name: 'Negro', hex: '#111111' }, { name: 'Borgoña', hex: '#5d1424' }], sizes: ['85', '90', '95', '100'], grad: 'from-[#183b32] to-[#07130f]' },
+      { id: 2, name: 'Set Satin Borgoña', price: 68000, oldPrice: null, badge: 'DROP #095', discount: null, stock: 'Últimas unidades', category: ['lenceria'], colors: [{ name: 'Borgoña', hex: '#5d1424' }, { name: 'Marfil', hex: '#f3eee4' }], sizes: ['85', '90', '95'], grad: 'from-[#722c40] to-[#29060e]' },
+      { id: 3, name: 'Push-Up Encaje Noir', price: 54000, oldPrice: 68000, badge: null, discount: '-21%', stock: 'En stock', category: ['lenceria', 'sale'], colors: [{ name: 'Negro', hex: '#111111' }], sizes: ['85', '90', '95'], grad: 'from-[#2a2725] to-[#0b0a09]' },
+      { id: 4, name: 'Triángulo Algodón Ivory', price: 39000, oldPrice: null, badge: 'NUEVO', discount: null, stock: 'En stock', category: ['lenceria'], colors: [{ name: 'Marfil', hex: '#f3eee4' }, { name: 'Nude', hex: '#d8c2a6' }], sizes: ['85', '90', '95'], grad: 'from-[#cbbba6] to-[#7c6e5d]' },
+      { id: 5, name: 'Vedetina Encaje Wine', price: 29000, oldPrice: null, badge: null, discount: null, stock: 'En stock', category: ['lenceria'], colors: [{ name: 'Borgoña', hex: '#5d1424' }], sizes: ['S', 'M', 'L'], grad: 'from-[#5d1424] to-[#25050d]' },
+      { id: 6, name: 'Bombacha Algodón Minimal', price: 26000, oldPrice: null, badge: null, discount: null, stock: 'En stock', category: ['lenceria'], colors: [{ name: 'Nude', hex: '#d8c2a6' }], sizes: ['S', 'M', 'L', 'XL'], grad: 'from-[#d8c2a6] to-[#8e7a63]' },
+      { id: 7, name: 'Body Strappy Harness', price: 84000, oldPrice: null, badge: 'AFTER DARK', discount: null, stock: 'Drop limitado', category: ['bodies', 'afterdark'], colors: [{ name: 'Borgoña', hex: '#5d1424' }, { name: 'Negro', hex: '#111111' }], sizes: ['S', 'M', 'L'], grad: 'from-[#5d1424] via-[#12241e] to-[#07130f]' },
+      { id: 8, name: 'Teddy Satin & Lace', price: 79000, oldPrice: 95000, badge: null, discount: '-17%', stock: 'En stock', category: ['bodies', 'afterdark', 'sale'], colors: [{ name: 'Carmesí', hex: '#722c40' }, { name: 'Negro', hex: '#111111' }], sizes: ['S', 'M', 'L'], grad: 'from-[#722c40] to-[#130508]' },
+      { id: 9, name: 'Bikini Forest Bottom', price: 42000, oldPrice: null, badge: 'NUEVO', discount: null, stock: 'En stock', category: ['swimwear'], colors: [{ name: 'Esmeralda', hex: '#183b32' }], sizes: ['S', 'M', 'L'], grad: 'from-[#183b32] to-[#091712]' },
+      { id: 10, name: 'Bikini Encaje Wine', price: 45000, oldPrice: null, badge: null, discount: null, stock: 'En stock', category: ['swimwear'], colors: [{ name: 'Borgoña', hex: '#5d1424' }], sizes: ['S', 'M', 'L'], grad: 'from-[#5d1424] to-[#1e050b]' },
+      { id: 11, name: 'Pijama Satin Dreams', price: 69000, oldPrice: null, badge: 'DESTACADO', discount: null, stock: 'En stock', category: ['pijamas'], colors: [{ name: 'Esmeralda', hex: '#183b32' }, { name: 'Marfil', hex: '#f3eee4' }], sizes: ['S', 'M', 'L', 'XL'], grad: 'from-[#1a4338] to-[#07130f]' },
+      { id: 12, name: 'Pijama Champagne Fold', price: 72000, oldPrice: null, badge: null, discount: null, stock: 'En stock', category: ['pijamas'], colors: [{ name: 'Champagne', hex: '#dfc7b2' }], sizes: ['S', 'M', 'L'], grad: 'from-[#cbb099] to-[#6d5949]' },
+      { id: 13, name: 'Babydoll Chiffon Wine', price: 64000, oldPrice: null, badge: 'AFTER DARK', discount: null, stock: 'Últimas unidades', category: ['pijamas', 'afterdark'], colors: [{ name: 'Borgoña', hex: '#5d1424' }], sizes: ['S', 'M', 'L'], grad: 'from-[#5d1424] to-[#2c0811]' },
+      { id: 14, name: 'Bata Satin Elegance', price: 78000, oldPrice: null, badge: 'NUEVO', discount: null, stock: 'En stock', category: ['pijamas', 'moments'], colors: [{ name: 'Borgoña', hex: '#5d1424' }, { name: 'Negro', hex: '#111111' }], sizes: ['S', 'M', 'L', 'XL'], grad: 'from-[#722c40] to-[#29060e]' },
+      { id: 15, name: 'Kit Accesorios & Antifaz', price: 32000, oldPrice: null, badge: null, discount: null, stock: 'En stock', category: ['accesorios'], colors: [{ name: 'Negro', hex: '#111111' }, { name: 'Esmeralda', hex: '#183b32' }], sizes: ['Único'], grad: 'from-[#352d26] to-[#0c0a09]' },
+      { id: 16, name: 'Caja Regalo DOME Moments', price: 24000, oldPrice: null, badge: 'MOMENTS', discount: null, stock: 'En stock', category: ['accesorios', 'moments'], colors: [{ name: 'Borgoña', hex: '#5d1424' }], sizes: ['Único'], grad: 'from-[#5d1424] via-[#12241e] to-[#07130f]' }
+    ];
+
+    const promos = [
+      '10% OFF exclusivo por inscripción al Club DOME · Código DOME10',
+      'SALE: descubrí piezas seleccionadas con precios especiales',
+      'Envíos discretos a CABA, GBA y todo el país · Packaging de lujo'
+    ];
+    let promoIdx = 0;
+
+    let selectedState = {};
+    products.forEach(p => {
+      selectedState[p.id] = { color: p.colors[0].name, size: p.sizes[0], wished: false };
+    });
+
+    let cart = [];
+    let memberRegistered = localStorage.getItem('domeClubMember') === 'true';
+    let appliedCoupon = '';
+    let checkoutOrderCounter = Number(localStorage.getItem('domeOrderCounter') || 0);
+    let currentCategory = 'todos';
+    let onlyWishlist = false;
+    let searchQuery = '';
+
+    function formatARS(v) { return '$ ' + Math.round(v).toLocaleString('es-AR'); }
+
+    function cyclePromo(dir) {
+      promoIdx = (promoIdx + dir + promos.length) % promos.length;
+      document.getElementById('promoText').textContent = promos[promoIdx];
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'), 2600);
+    }
+
+    const EXTRA_IMAGES = (window.DOME_CONFIG || {}).EXTRA_IMAGES || {};
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const sort = document.getElementById('sortSelect').value;
+
+      let list = products.filter(p => {
+        if (onlyWishlist && !selectedState[p.id].wished) return false;
+        const catOk = currentCategory === 'todos' || p.category.includes(currentCategory);
+        const searchOk = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return catOk && searchOk;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+      document.getElementById('catalogCount').textContent = `Mostrando ${list.length} ${list.length === 1 ? 'prenda' : 'prendas'}`;
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => {
+        const st = selectedState[p.id];
+        return `
+          <article class="flex flex-col group">
+            <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-gradient-to-br ${p.grad} shadow-md">
+              <img src="assets/product-${String(p.id).padStart(2, '0')}.jpg" alt="${p.name}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              ${(EXTRA_IMAGES[p.id] || [])[0] ? `<img src="${EXTRA_IMAGES[p.id][0]}" alt="${p.name}, otra vista" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100">` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/10"></div>
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-serif italic text-xl text-dome-ivory/85">${p.name.split(' ').slice(0,2).join(' ')}</span>
+                <span class="text-[10px] tracking-[0.22em] text-dome-ivory/55 mt-1 uppercase">${st.stock ? p.stock : ''}</span>
+              </div>
+              ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-dome-darkest/90 text-dome-cream text-[10px] font-semibold tracking-wider uppercase">${p.badge}</span>` : ''}
+              <button onclick="toggleWishlist(${p.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/30 text-dome-cream flex items-center justify-center hover:bg-black/50" aria-label="Favorito">
+                <i data-lucide="heart" class="w-4 h-4 ${st.wished ? 'fill-dome-burgundy text-dome-burgundy' : ''}"></i>
+              </button>
+              <button onclick="openQuickView(${p.id})" class="absolute bottom-3 left-3 right-3 py-1.5 rounded-full bg-dome-cream/95 text-dome-darkest text-[10px] font-semibold tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity">
+                Vista rápida
+              </button>
+            </div>
+            <div class="pt-3 flex-1 flex flex-col">
+              <h3 class="text-sm font-semibold text-dome-darkest leading-snug">${p.name}</h3>
+              <div class="mt-1 flex items-center gap-2 flex-wrap">
+                ${p.oldPrice ? `<span class="text-xs text-dome-darkest/45 line-through">${formatARS(p.oldPrice)}</span>` : ''}
+                <span class="text-sm font-bold text-dome-darkest">${formatARS(p.price)}</span>
+                ${p.discount ? `<span class="px-2 py-0.5 rounded-full bg-dome-burgundy text-dome-cream text-[10px] font-semibold">${p.discount}</span>` : ''}
+              </div>
+              <div class="mt-2 flex items-center gap-2">
+                ${p.colors.map(c => `<button onclick="selectColor(${p.id}, '${c.name}')" title="${c.name}" class="w-4 h-4 rounded-full border ${st.color === c.name ? 'ring-2 ring-offset-2 ring-dome-darkest' : 'border-black/20'}" style="background:${c.hex}"></button>`).join('')}
+              </div>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                ${p.sizes.map(s => `<button onclick="selectSize(${p.id}, '${s}')" class="min-w-[30px] px-2 py-0.5 rounded-full text-[11px] font-medium border ${st.size === s ? 'bg-dome-dark text-dome-cream border-dome-dark' : 'border-dome-darkest/25 text-dome-darkest/80'}">${s}</button>`).join('')}
+              </div>
+              <button onclick="addToCart(${p.id})" class="mt-auto pt-3 w-full">
+                <span class="block w-full py-2.5 rounded-full bg-dome-dark hover:bg-dome-emerald text-dome-cream text-[11px] font-semibold tracking-wider uppercase transition-colors">Agregar al carrito</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectColor(id, c) { selectedState[id].color = c; renderProducts(); }
+    function selectSize(id, s) { selectedState[id].size = s; renderProducts(); }
+    function toggleWishlist(id) {
+      selectedState[id].wished = !selectedState[id].wished;
+      const count = Object.values(selectedState).filter(x => x.wished).length;
+      document.getElementById('wishlistCount').textContent = count;
+      showToast(selectedState[id].wished ? 'Guardado en favoritos' : 'Quitado de favoritos');
+      renderProducts();
+    }
+    function filterWishlist() {
+      onlyWishlist = !onlyWishlist;
+      document.getElementById('sectionTitle').textContent = onlyWishlist ? 'FAVORITOS' : 'NOVEDADES';
+      renderProducts();
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openQuickView(id) {
+      const p = products.find(x => x.id === id);
+      const st = selectedState[id];
+      document.getElementById('quickViewContent').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+          <div>
+            <img id="qvMain" src="assets/product-${String(p.id).padStart(2, '0')}.jpg" alt="${p.name}" class="aspect-[3/4] w-full rounded-xl object-cover shadow-md">
+            ${(EXTRA_IMAGES[p.id] || []).length ? `<div class="flex gap-2 mt-2">${['assets/product-' + String(p.id).padStart(2, '0') + '.jpg', ...EXTRA_IMAGES[p.id]].map((src, i) => `<button type="button" onclick="document.getElementById('qvMain').src='${src}'" class="w-14 h-[72px] rounded-md overflow-hidden border border-dome-darkest/20"><img src="${src}" alt="Vista ${i + 1} de ${p.name}" loading="lazy" onerror="this.parentElement.remove()" class="w-full h-full object-cover"></button>`).join('')}</div>` : ''}
+          </div>
+          <div>
+            <span class="text-[10px] tracking-widest uppercase text-dome-burgundy font-semibold">${p.stock}</span>
+            <h3 class="font-serif text-3xl mt-1">${p.name}</h3>
+            <p class="text-xl font-bold mt-2">${formatARS(p.price)}</p>
+            <p class="text-xs text-dome-darkest/65 mt-1">10% OFF con el código DOME10 por inscripción al Club DOME.</p>
+            <p class="text-xs mt-4">Color seleccionado: <strong>${st.color}</strong> · Talle: <strong>${st.size}</strong></p>
+            <button onclick="addToCart(${p.id}); closeModal('quickViewModal');" class="mt-5 w-full py-3 rounded-full bg-dome-dark text-dome-cream text-xs font-semibold tracking-wider uppercase">Agregar al carrito</button>
+          </div>
+        </div>
+      `;
+      openModal('quickViewModal');
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const { color, size } = selectedState[id];
+      const key = `${id}-${color}-${size}`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id, name: p.name, price: p.price, color, size, qty: 1 });
+      updateCartUI();
+      showToast(`Agregado: ${p.name}`);
+      toggleCartDrawer(true);
+    }
+
+    function updateQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+      updateCartUI();
+    }
+
+    function cartSubtotal() { return cart.reduce((sum, item) => sum + item.price * item.qty, 0); }
+    function clubDiscount() { return appliedCoupon === 'DOME10' && memberRegistered ? cartSubtotal() * 0.10 : 0; }
+
+    function applyCoupon() {
+      const code = (document.getElementById('couponInput').value || '').trim().toUpperCase();
+      const msg = document.getElementById('couponMessage');
+      if (code === 'DOME10' && memberRegistered) {
+        appliedCoupon = code; msg.textContent = '¡Cupón DOME10 aplicado! 10% por inscripción al Club.';
+      } else if (code === 'DOME10') {
+        appliedCoupon = ''; msg.textContent = 'Código exclusivo para personas inscriptas al Club DOME. Inscribite en el pie de página.';
+      } else {
+        appliedCoupon = ''; msg.textContent = 'Cupón no válido o vencido.';
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      try { localStorage.setItem('domeCart', JSON.stringify(cart.map(i => ({ id: i.id, color: i.color, size: i.size, qty: i.qty }))));  localStorage.setItem('domeCoupon', appliedCoupon || ''); } catch (e) {}
+      const count = cart.reduce((a, b) => a + b.qty, 0), sub = cartSubtotal(), disc = clubDiscount();
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartCountMobile').textContent = count;
+      document.getElementById('cartSubtotal').textContent = formatARS(sub);
+      document.getElementById('cartTransferDiscount').textContent = '- ' + formatARS(disc);
+      document.getElementById('cartTotalTransfer').textContent = formatARS(sub - disc);
+      const bar = document.getElementById('freeShippingBar');
+      bar.textContent = sub >= 200000 ? '¡Tenés envío gratis a todo el país!' : `Te faltan ${formatARS(200000 - sub)} para envío gratis`;
+      const container = document.getElementById('cartItemsContainer');
+      if (!cart.length) { container.innerHTML = '<p class="text-center py-12 text-xs text-dome-darkest/60">Tu carrito está vacío.</p>'; return; }
+      container.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-xl bg-white border border-dome-darkest/10 flex items-center justify-between gap-3">
+          <div><p class="text-sm font-semibold">${item.name}</p><p class="text-[11px] text-dome-darkest/60">${item.color} · Talle ${item.size}</p><p class="text-xs font-bold mt-1">${formatARS(item.price * item.qty)}</p></div>
+          <div class="flex items-center border border-dome-darkest/20 rounded-full text-xs"><button onclick="updateQty('${item.key}', -1)" class="px-2.5 py-1">-</button><span class="px-2">${item.qty}</span><button onclick="updateQty('${item.key}', 1)" class="px-2.5 py-1">+</button></div>
+        </div>`).join('');
+    }
+
+    function refreshCheckoutTotal() {
+      const sub = cartSubtotal(), disc = clubDiscount(), method = document.getElementById('checkoutShipping').value;
+      const postal = document.querySelector('#checkoutForm [name="postal"]').value.trim();
+      let shipping = method === 'retiro' ? 0 : method === 'moto' ? 6500 : (postal.startsWith('1') ? 8900 : 11200);
+      if (sub >= 200000 && method !== 'retiro') shipping = 0;
+      document.getElementById('checkoutSubtotal').textContent = formatARS(sub);
+      document.getElementById('checkoutDiscount').textContent = '- ' + formatARS(disc);
+      document.getElementById('checkoutShippingCost').textContent = formatARS(shipping);
+      document.getElementById('checkoutTotal').textContent = formatARS(sub - disc + shipping);
+      return { sub, disc, shipping, total: sub - disc + shipping, method };
+    }
+
+    function openCheckout() {
+      if (!cart.length) return showToast('Tu carrito está vacío.');
+      toggleCartDrawer(false);
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('orderConfirmation').classList.add('hidden');
+      document.getElementById('checkoutShipping').value = 'correo';
+      openModal('checkoutModal'); refreshCheckoutTotal();
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      if (!cart.length) return showToast('Tu carrito está vacío.');
+      const form = document.getElementById('checkoutForm');
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form).entries()), totals = refreshCheckoutTotal();
+      checkoutOrderCounter += 1;
+      localStorage.setItem('domeOrderCounter', String(checkoutOrderCounter));
+      const orderId = 'DOME-' + new Date().getFullYear() + '-' + (Date.now().toString(36) + Math.random().toString(36).slice(2, 4)).toUpperCase().slice(-7);
+      const methodLabel = data.shipping === 'retiro' ? 'Retiro coordinado' : data.shipping === 'moto' ? 'Moto CABA' : 'Correo Argentino';
+      const itemsText = cart.map(i => `- ${i.name} | ${i.color} | Talle ${i.size} | Cant. ${i.qty} | ${formatARS(i.price*i.qty)}`).join('\n');
+      const message = `Hola DOME, quiero confirmar el pedido ${orderId}.\nNombre: ${data.name}\nTeléfono: ${data.phone}\nEmail: ${data.email}\nDirección: ${data.street}, ${data.floor || ''}, ${data.city}, ${data.province}, CP ${data.postal}\nEnvío: ${methodLabel}\nIndicaciones: ${data.notes || 'Sin indicaciones'}\nProductos:\n${itemsText}\nSubtotal: ${formatARS(totals.sub)}\nDescuento Club DOME: ${formatARS(totals.disc)}\nEnvío: ${formatARS(totals.shipping)}\nTOTAL A TRANSFERIR: ${formatARS(totals.total)}\nPago: transferencia bancaria. Enviaré el comprobante para validación.`;
+      const CFG = window.DOME_CONFIG || {}, whatsappNumber = String(CFG.WHATSAPP_NUMBER || '').replace(/\D/g, '');
+      const link = document.getElementById('whatsappOrderLink');
+      if (whatsappNumber) { link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`; link.textContent = 'Enviar pedido por WhatsApp'; link.onclick = null; }
+      else if (CFG.EMAIL) { link.href = `mailto:${CFG.EMAIL}?subject=${encodeURIComponent('Pedido ' + orderId)}&body=${encodeURIComponent(message)}`; link.textContent = 'Enviar pedido por email'; link.onclick = null; }
+      else { link.removeAttribute('href'); link.textContent = 'Copiar mi pedido'; link.onclick = ev => { ev.preventDefault(); navigator.clipboard.writeText(message).then(() => showToast('Pedido copiado. Guardalo y envialo a DOME.'), () => showToast('No se pudo copiar. Anotá el número: ' + orderId)); }; }
+      document.getElementById('generatedOrderNumber').textContent = orderId;
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('orderConfirmation').classList.remove('hidden');
+      link.classList.remove('opacity-50', 'pointer-events-none');
+      showToast(whatsappNumber ? 'Pedido generado. Enviá el comprobante por WhatsApp.' : 'Pedido generado. Guardá tu número de pedido.');
+      window.lastDomeOrder = { orderId, customer: data, items: cart.slice(), totals, status: 'Pendiente de pago / validación' };
+      cart = []; updateCartUI();
+    }
+
+    function calcShipping() {
+      const cp = document.getElementById('cpInput').value.trim();
+      if (!cp) return;
+      const isCaba = cp.startsWith('1');
+      document.getElementById('shippingResult').textContent = isCaba
+        ? `Moto CABA (24hs): $ 6.500 · Correo Argentino: $ 8.900`
+        : `Correo Argentino a todo el país (2-4 días): $ 11.200`;
+    }
+
+    function confirmCheckout() { openCheckout(); }
+
+    function toggleCartDrawer(open) {
+      document.getElementById('cartOverlay').classList.toggle('hidden', !open);
+      document.getElementById('cartDrawer').classList.toggle('translate-x-full', !open);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function filterByCategory(cat, scroll = false) {
+      onlyWishlist = false;
+      currentCategory = cat;
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active-pill', b.dataset.cat === cat));
+      document.querySelectorAll('.cat-tab').forEach(t => {
+        const active = t.dataset.tab === cat;
+        t.classList.toggle('bg-dome-dark', active);
+        t.classList.toggle('text-dome-cream', active);
+      });
+      document.getElementById('sectionTitle').textContent = cat === 'todos' ? 'NOVEDADES' : cat.toUpperCase();
+      renderProducts();
+      if (scroll) document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      searchQuery = '';
+      onlyWishlist = false;
+      document.getElementById('searchInput').value = '';
+      filterByCategory('todos');
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value.trim();
+      if (!email) return;
+      localStorage.setItem('domeClubMember', 'true');
+      localStorage.setItem('domeClubEmail', email);
+      memberRegistered = true;
+      document.getElementById('newsletterEmail').value = '';
+      showToast('¡Inscripción confirmada! Tu código es DOME10 (10% OFF).');
+      updateCartUI();
+    }
+
+    function acceptCookies() {
+      document.getElementById('cookieBanner').classList.add('hidden');
+      showToast('Preferencias de cookies guardadas');
+    }
+
+    document.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => filterByCategory(btn.dataset.cat, true)));
+    document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderProducts(); });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+      lucide.createIcons();
+    });
+  
+    /* ---- Carrito guardado, datos bancarios, movimiento y SEO ---- */
+    (function () {
+      const CFG = window.DOME_CONFIG || {};
+      try {
+        cart = (JSON.parse(localStorage.getItem('domeCart') || '[]')).map(i => {
+          const p = products.find(x => x.id === i.id), q = Math.min(10, Number(i.qty) || 0);
+          return p && i.color && i.size && q > 0 ? { key: `${p.id}-${i.color}-${i.size}`, id: p.id, name: p.name, price: p.price, color: i.color, size: i.size, qty: q } : null;
+        }).filter(Boolean);
+      } catch (e) { cart = []; }
+      if (localStorage.getItem('domeCoupon') === 'DOME10' && memberRegistered) appliedCoupon = 'DOME10';
+      updateCartUI();
+      const B = (CFG.BANK || {}), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const rows = [['Alias', B.alias], ['CBU', B.cbu], ['Titular', B.titular], ['Banco', B.banco], ['CUIT', B.cuit]].filter(r => r[1] && String(r[1]).trim());
+      document.querySelectorAll('[data-bank-slot]').forEach(slot => {
+        slot.outerHTML = rows.length ? rows.map(([k, v]) => `<span class="block">${k}: <strong>${esc(v)}</strong>${k === 'Alias' || k === 'CBU' ? ` <button type="button" data-copy="${esc(v)}" class="ml-1 underline text-[11px]">Copiar</button>` : ''}</span>`).join('') : '<span class="block">Los datos para transferir te los enviamos al confirmar tu pedido.</span>';
+      });
+      document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) navigator.clipboard.writeText(b.dataset.copy).then(() => showToast('Copiado'), () => showToast('No se pudo copiar')); });
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ('IntersectionObserver' in window && !reduce) {
+        const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .08 });
+        document.querySelectorAll('main > section, body > section, footer').forEach(s => { s.classList.add('reveal'); io.observe(s); });
+      }
+      const site = (CFG.SITE_URL || '').replace(/\/$/, '');
+      if (site) {
+        [['canonical', 'link', 'href', site + '/'], ['og:url', 'meta', 'content', site + '/'], ['og:image', 'meta', 'content', site + '/assets/hero-editorial.jpg']].forEach(([k, tag, attr, val]) => {
+          const el = document.createElement(tag); if (tag === 'link') el.rel = k; else el.setAttribute('property', k); el.setAttribute(attr, val); document.head.appendChild(el);
+        });
+      }
+      const ld = document.createElement('script'); ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': products.map(p => ({ '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: 'DOME INTIMATES' }, offers: { '@type': 'Offer', priceCurrency: 'ARS', price: p.price } })) });
+      document.head.appendChild(ld);
+    })();
+  </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Mostrar automáticamente la categoría de lencería
+    const catalogo = document.getElementById("catalogo");
+
+    if (catalogo) {
+        catalogo.classList.remove("hidden");
+        catalogo.style.display = "block";
+    }
+
+    // Activar la categoría de todos los productos
+    const botones = document.querySelectorAll(
+        "button, a"
+    );
+
+    botones.forEach(function (boton) {
+        const texto = boton.textContent.trim().toLowerCase();
+
+        // Se omite el botón del menú superior (.nav-pill) porque hace scroll al catálogo
+        if ((texto === "lencería" || texto === "lenceria") && !boton.classList.contains("nav-pill")) {
+            boton.click();
+        }
+    });
+});
+</script>
+</body>
+</html>
